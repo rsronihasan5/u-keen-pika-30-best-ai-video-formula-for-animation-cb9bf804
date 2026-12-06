@@ -56,6 +56,9 @@ def main() -> int:
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8", newline="") as f:
         f.write(ENTRY)
+    # The grader reads /output as a different user, so the entry must be
+    # world-readable regardless of umask (0600/0660 would fail the grade).
+    os.chmod(path, 0o644)
     with open(path, "r", encoding="utf-8", newline="") as f:
         written = f.read()
     if written != ENTRY:
